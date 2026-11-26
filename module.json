@@ -1,0 +1,30 @@
+{
+    "schema": 2,
+    "doc": "https://github.com/thingsdb/module-go-ridder#readme",
+    "version": "0.0.1",
+    "main": {
+        "linux/amd64": "bin/ridder_linux_amd64.bin",
+        "linux/arm64": "bin/ridder_linux_arm64.bin",
+        "darwin/amd64": "bin/ridder_darwin_amd64.bin"
+    },
+    "defaults": {
+        "load": false,
+        "deep": 1
+    },
+    "exposes": {
+        "get": {
+            "defaults": {
+                "type": "GET"
+            },
+            "doc": "Make a simple ridder HTTP request.",
+            "argmap": ["path", "params"]
+        },
+        "fetch_list": {
+            "defaults": {
+                "type": "FETCH_LIST"
+            },
+            "doc": "Fetch a specified list defined in the ridder schema scope",
+            "argmap": ["name", "params"]
+        }
+    }
+}

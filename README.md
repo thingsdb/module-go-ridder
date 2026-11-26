@@ -1,15 +1,13 @@
-# MySQL Endpoint Module (Go)
+# Ridder Module (Go)
 
-MySQL Endpoint module written using the [Go language](https://golang.org).
-
-With this module, ThingsDB can expose data as-if it is MySQL.
+Module for communicating with Ridder, written using the [Go language](https://golang.org).
 
 ## Installation
 
 Install the module by running the following command in the `@thingsdb` scope:
 
 ```javascript
-new_module('mysqlendpoint', 'github.com/thingsdb/module-go-mysqlendpoint');
+new_module('ridder', 'github.com/thingsdb/module-go-ridder');
 ```
 
 Optionally, you can choose a specific version by adding a `@` followed with the release tag. For example: `@v0.1.0`.
@@ -18,21 +16,20 @@ Optionally, you can choose a specific version by adding a `@` followed with the 
 
 Property            | Type            | Description
 ------------------- | --------------- | -----------
-`thingsdb_token`    | str (required)  | Token with `QUERY` + `CHANGE` privileges in at least the `@thinhsdb` scope.
+`ridder_base_url`   | str (required)  | Base URL for ridder API calls.
+`ridder_api_key`    | str (required)  | API Key.
+`thingsdb_token`    | str (optional)  | Token with `QUERY` + `CHANGE` privileges in at least the `@thinhsdb` scope (*required for list calls).
 `thingsdb_port`     | int (optional)  | Client port of the thingsdb node. Defaults to `9200`.
 `thingsdb_timeout`  | int (optional)  | Timeout in seconds for thingsdb queries. Defaults to `10` seconds.
 `schema_scope`      | str (optional)  | Collection scope for storing the schema. Defaults to `//schema`.
-`mysql_bind_address`| str (optional)  | Bind address for the MySQL server endpoint. Defaults to `0.0.0.0`.
-`mysql_listen_port` | str (optional)  | Listen port for the MySQL server endpoint. Defaults to `3306`.
 
 
 Example configuration:
 
 ```javascript
-// Restrict usage to the @thingsdb scope; This is not required, but recommended
-set_module_scope('mysqlendpoint', '/t');
-
-set_module_conf('mysqlendpoint', {
+set_module_conf('ridder', {
+    ridder_base_url: 'https://api.example.com/company/version/v2',
+    ridder_api_key: '01a217ea-0979-7642-ad05-7cdeb07cb3f3',
     thingsdb_token: '98c3fzHAIwYILw7JLyJbvH',
 });
 ```
@@ -41,12 +38,12 @@ set_module_conf('mysqlendpoint', {
 
 Name              | Description
 ----------------- | -----------
-[info](#info)     | Returns info for the Module configuration database schema.
-[reload](#reload) | Reload the schema. Can be used after schema changes.
+[get](#get)       | Plain Ridder API call (GET).
+[list](#list)     | Execute a list request (uses pagination, required a thingsdb token and scope where `list` tasks are defined).
 
-### info
+### get
 
-Syntax: `info()`
+Syntax: `get(path, params)`
 
 #### Example:
 
