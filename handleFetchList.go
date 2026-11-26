@@ -41,6 +41,7 @@ func handleFetchList(pid uint16, listReq *request) {
 		return
 	}
 
+	list.Name = *listReq.Name
 	params := url.Values{}
 
 	reqURL, err := url.Parse(*cfg.RidderBaseUrl + list.Path)

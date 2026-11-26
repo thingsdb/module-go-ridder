@@ -12,8 +12,7 @@ const SchemaVersion = 1
 
 const SanityCheckProcedure = "sanity_check"
 const GetListProcedure = "get_list"
-const IsLocked = "is_locked"
-const Unlock = "unlock"
+const UnlockProcedure = "unlock"
 
 func setupCollection(schemaScope string) error {
 	_, err := conn.QueryRaw(schemaScope, strings.ReplaceAll(`
@@ -27,7 +26,8 @@ func setupCollection(schemaScope string) error {
 			on_item: 'str?',
 			on_complete: 'str?',
 			on_error: 'str?',
-		});
+			scope: ||.scope,
+		}, HID);
 
 		set_type('Schema', {
 			schema_version: 'pint(ro)',
@@ -35,11 +35,12 @@ func setupCollection(schemaScope string) error {
 			lock: 'task',
 			scope: 'str',
 			list_handlers: 'dict<str:List>',
-		});
+		}, HID);
 
 		.to_type('Schema');
 
 		new_procedure('sanity_check', |schema_version| {
+			"Perform a sanity check.";
 			assert(
 				type(root()) == 'Schema',
 				$Invalid collection root: expected type "Schema", but got "{type(root())}"$
@@ -52,7 +53,7 @@ func setupCollection(schemaScope string) error {
 		});
 
 		new_procedure('get_list', |name| {
-			"Lock the API, and return the list handler. Use unlock when finished."
+			"Lock the API, and return the list handler. Use unlock when finished.";
 			if (.lock) {
 				raise(operation_err('Ridder API is locked, another task is running'));
 			};
@@ -64,10 +65,9 @@ func setupCollection(schemaScope string) error {
 				.lock = task(datetime().move('seconds', timeout), ||nil);
 			}, [handler.timeout]);
 
-			handler;
+			handler.wrap();
 		});
 
-		new_procedure('is_locked', ||bool(.lock));
 		new_procedure('unlock', ||.lock.del());
 
 		'DONE';

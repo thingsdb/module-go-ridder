@@ -21,6 +21,7 @@ type List struct {
 	Path        string        `msgpack:"path"`
 	Params      [][2]string   `msgpack:"params"`
 	Timeout     time.Duration `msgpack:"timeout"`
+	Scope       string        `msgpack:"scope"`
 	OnItem      *string       `msgpack:"on_item"`
 	OnComplete  *string       `msgpack:"on_complete"`
 	OnError     *string       `msgpack:"on_error"`
@@ -44,6 +45,9 @@ type ListResponseType struct {
 }
 
 func (list *List) label() string {
+	if list.Name != "" {
+		return list.Name
+	}
 	if list.Description != nil && *list.Description != "" {
 		return *list.Description
 	}
@@ -56,7 +60,7 @@ func (list *List) handleOnError(err error) {
 		vars := map[string]any{
 			"error_msg": err.Error(),
 		}
-		if _, e := conn.QueryRaw(*cfg.SchemaScope, *list.OnError, vars); e != nil {
+		if _, e := conn.QueryRaw(list.Scope, *list.OnError, vars); e != nil {
 			log.Printf("[%s] failed to execute on_error callback: %v", list.label(), e)
 		}
 	}
@@ -67,7 +71,7 @@ func (list *List) handleOnItem(item any) {
 		vars := map[string]any{
 			"item": item,
 		}
-		if _, e := conn.QueryRaw(*cfg.SchemaScope, *list.OnItem, vars); e != nil {
+		if _, e := conn.QueryRaw(list.Scope, *list.OnItem, vars); e != nil {
 			log.Printf("[%s] failed to execute on_item callback: %v", list.label(), e)
 		}
 	}
@@ -79,7 +83,7 @@ func (list *List) handleOnComplete(totalProcessed uint64, recordCount uint64) {
 			"processed_count": totalProcessed,
 			"record_count":    recordCount,
 		}
-		if _, e := conn.QueryRaw(*cfg.SchemaScope, *list.OnComplete, vars); e != nil {
+		if _, e := conn.QueryRaw(list.Scope, *list.OnComplete, vars); e != nil {
 			log.Printf("[%s] failed to execute on_complete callback: %v", list.label(), e)
 		}
 	}
@@ -186,4 +190,8 @@ func (list *List) Process(uri *url.URL) {
 	}
 
 	list.handleOnComplete(totalProcessed, recordCount)
+
+	if _, err := conn.Run(*cfg.SchemaScope, UnlockProcedure, nil); err != nil {
+		log.Printf("Error: failed to unlock: %v\n", err)
+	}
 }
