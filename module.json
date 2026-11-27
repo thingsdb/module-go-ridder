@@ -16,22 +16,15 @@
             "defaults": {
                 "type": "GET"
             },
-            "doc": "Make a simple ridder HTTP request.",
+            "doc": "Execute a single HTTP GET request against the Ridder API and return the full API response.\n\nArguments:\n- path (str): API endpoint path, e.g. '/itemmanagement/items'.\n- params (list, optional): Query parameters as [key, value] pairs, e.g. [['page', '1'], ['size', '5'], ['filter', 'datechanged[gt]\"2026-10-08T08:18:07.147\"']].",
             "argmap": ["path", "params"]
         },
         "fetch_list": {
             "defaults": {
                 "type": "FETCH_LIST"
             },
-            "doc": "Fetch a specified list defined in the ridder schema scope",
+            "doc": "Fetch all pages for a list handler defined in the ridder schema scope (.list_handlers[name]) and return nil on success.\n\nArguments:\n- name (str): Key of the list handler in .list_handlers.\n- params (list, optional): Query parameters as [key, value] pairs to override the handler's default params.\n\nCallbacks invoked on the target scope:\n- on_item: Called for each item with 'item' injected.\n- on_error: Called if a request fails with 'error_msg' injected.\n- on_complete: Called when all pages have been fetched successfully.",
             "argmap": ["name", "params"]
-        }
-    },
-    "conf": {
-        "thingsdb_token": {
-            "doc": "Token string for connecting to thingdb",
-            "required": true,
-            "secret": true
         }
     }
 }
