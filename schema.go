@@ -16,7 +16,7 @@ const UnlockProcedure = "unlock"
 
 func setupCollection(schemaScope string) error {
 	_, err := conn.QueryRaw(schemaScope, strings.ReplaceAll(`
-		try(commit("Setup schema collection for the Ridder module"));
+		commit("Setup schema collection for the Ridder module");
 
 		set_type('List', {
 			description: 'str?',
@@ -26,8 +26,19 @@ func setupCollection(schemaScope string) error {
 			on_item: 'str?',
 			on_complete: 'str?',
 			on_error: 'str?',
-			scope: ||.scope,
+			scope: 'str?',
 		}, HID);
+
+		set_type('_List', {
+			description: 'str?',
+			path: 'str',
+			params: '[]',
+			timeout: 'int<1:1800:120>',
+			on_item: 'str?',
+			on_complete: 'str?',
+			on_error: 'str?',
+			scope: |this| this.scope || .scope,
+		}, HID | WPO);
 
 		set_type('Schema', {
 			schema_version: 'pint(ro)',
@@ -65,7 +76,7 @@ func setupCollection(schemaScope string) error {
 				.lock = task(datetime().move('seconds', timeout), ||nil);
 			}, [handler.timeout]);
 
-			handler.wrap();
+			handler.wrap('_List');
 		});
 
 		new_procedure('unlock', ||.lock.del());
@@ -104,6 +115,7 @@ func ensureCollection(schemaScope string) error {
 		_, err := conn.QueryRaw("/t", `
 			try(commit("Add schema collection for the Ridder module"));
 			new_collection(name);
+			set_history('//' + name, true);
 		`, vars)
 		if err != nil {
 			return err

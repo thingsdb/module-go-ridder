@@ -1,7 +1,7 @@
 {
     "schema": 2,
     "doc": "https://github.com/thingsdb/module-go-ridder#readme",
-    "version": "0.0.1",
+    "version": "0.0.2",
     "main": {
         "linux/amd64": "bin/ridder_linux_amd64.bin",
         "linux/arm64": "bin/ridder_linux_arm64.bin",
@@ -25,6 +25,13 @@
             },
             "doc": "Fetch a specified list defined in the ridder schema scope",
             "argmap": ["name", "params"]
+        }
+    },
+    "conf": {
+        "thingsdb_token": {
+            "doc": "Token string for connecting to thingdb",
+            "required": true,
+            "secret": true
         }
     }
 }
