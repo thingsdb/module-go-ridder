@@ -1,7 +1,7 @@
 {
-    "schema": 2,
+    "schema": 3,
     "doc": "https://github.com/thingsdb/module-go-ridder#readme",
-    "version": "0.0.2",
+    "version": "0.0.3",
     "main": {
         "linux/amd64": "bin/ridder_linux_amd64.bin",
         "linux/arm64": "bin/ridder_linux_arm64.bin",
@@ -25,6 +25,37 @@
             },
             "doc": "Fetch all pages for a list handler defined in the ridder schema scope (.list_handlers[name]) and return nil on success.\n\nArguments:\n- name (str): Key of the list handler in .list_handlers.\n- params (list, optional): Query parameters as [key, value] pairs to override the handler's default params.\n\nCallbacks invoked on the target scope:\n- on_item: Called for each item with 'item' injected.\n- on_error: Called if a request fails with 'error_msg' injected.\n- on_complete: Called when all pages have been fetched successfully.",
             "argmap": ["name", "params"]
+        }
+    },
+    "conf_hint": {
+        "ridder_base_url": {
+            "doc": "Base URL of the Ridder API.\n\n\te.g. \"https://api.example.com/company/version/v2\"",
+            "type": "str"
+        },
+        "ridder_api_key": {
+            "doc": "Ridder API Key.\n\n\te.g. \"01a217ea-0979-7642-ad05-7cdeb07cb3f3\"",
+            "type": "str",
+            "hidden": true
+        },
+        "thingsdb_token": {
+            "doc": "Token with at least `QUERY|CHANGE` privileges in the `@thingsdb` scope.\n\t(* required for list calls)",
+            "type": "str?",
+            "hidden": true
+        },
+        "thingsdb_port": {
+            "doc": "Client port of the ThingsDB node",
+            "type": "int?",
+            "default": "9200"
+        },
+        "thingsdb_timeout": {
+            "doc": "Timeout in seconds for ThingsDB queries",
+            "type": "int?",
+            "default": "10"
+        },
+        "schema_scope": {
+            "doc": "Collection scope storing the Ridder sync schema",
+            "type": "str?",
+            "default": "\"//ridder_schema\""
         }
     }
 }

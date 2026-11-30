@@ -18,7 +18,7 @@ Property            | Type            | Description
 ------------------- | --------------- | -----------
 `ridder_base_url`   | str (required)  | Base URL for ridder API calls.
 `ridder_api_key`    | str (required)  | API Key.
-`thingsdb_token`    | str (optional)  | Token with `QUERY` + `CHANGE` privileges in at least the `@thinhsdb` scope (*required for list calls).
+`thingsdb_token`    | str (optional)  | Token with `QUERY` + `CHANGE` privileges in at least the `@thingsdb` scope (*required for list calls).
 `thingsdb_port`     | int (optional)  | Client port of the thingsdb node. Defaults to `9200`.
 `thingsdb_timeout`  | int (optional)  | Timeout in seconds for thingsdb queries. Defaults to `10` seconds.
 `schema_scope`      | str (optional)  | Collection scope for storing the schema. Defaults to `//ridder_schema`.
