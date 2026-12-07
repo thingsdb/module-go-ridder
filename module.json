@@ -1,7 +1,7 @@
 {
     "schema": 3,
     "doc": "https://github.com/thingsdb/module-go-ridder#readme",
-    "version": "0.0.3",
+    "version": "0.0.4",
     "main": {
         "linux/amd64": "bin/ridder_linux_amd64.bin",
         "linux/arm64": "bin/ridder_linux_arm64.bin",
@@ -45,12 +45,12 @@
         "thingsdb_port": {
             "doc": "Client port of the ThingsDB node",
             "type": "int?",
-            "default": "9200"
+            "default": 9200
         },
         "thingsdb_timeout": {
             "doc": "Timeout in seconds for ThingsDB queries",
             "type": "int?",
-            "default": "10"
+            "default": 10
         },
         "schema_scope": {
             "doc": "Collection scope storing the Ridder sync schema",
