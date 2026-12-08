@@ -1,7 +1,7 @@
 {
     "schema": 3,
     "doc": "https://github.com/thingsdb/module-go-ridder#readme",
-    "version": "0.0.4",
+    "version": "3.0.0",
     "main": {
         "linux/amd64": "bin/ridder_linux_amd64.bin",
         "linux/arm64": "bin/ridder_linux_arm64.bin",
